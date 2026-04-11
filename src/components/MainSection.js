@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import Footer from './Footer'
+import Footer from '../containers/Footer' // ✅ container
 import VisibleTodoList from '../containers/VisibleTodoList'
 
 const MainSection = ({ todosCount, completedCount, actions }) =>
@@ -18,15 +18,14 @@ const MainSection = ({ todosCount, completedCount, actions }) =>
           <label onClick={actions.completeAllTodos}/>
         </span>
       }
+
       <VisibleTodoList />
+
       {
         !!todosCount &&
-        <Footer
-          completedCount={completedCount}
-          activeCount={todosCount - completedCount}
-          onClearCompleted={actions.clearCompleted}
-        />
+        <Footer />  // ✅ AGORA SEM PROPS
       }
+
     </section>
   )
 
@@ -36,4 +35,4 @@ MainSection.propTypes = {
   actions: PropTypes.object.isRequired
 }
 
-export default MainSection;
+export default MainSection
